@@ -1,0 +1,58 @@
+# 1. Classe para a Composição
+class ArmaCorpoACorpo:
+    def __init__(self, nome: str, dano: int):
+        self.nome = nome
+        self.dano = dano
+
+# 2. Classe para a Agregação
+class PhantomThieves:
+    def __init__(self, nome: str, arma: str):
+        self.nome = nome
+        self.arma = arma
+
+# 3. Classe do Protagonista
+class Joker:
+    # O construtor recebe os dados para criar a própria arma, mas recebe os membros já prontos
+    def __init__(self, nome_faca: str, dano_faca: int, equipe: list[PhantomThieves]):
+        self.nome = "Joker"
+        
+        # COMPOSIÇÃO: O objeto ArmaCorpoACorpo é instanciado internamente.
+        # Ele é "parte" do Joker.
+        self.arma = ArmaCorpoACorpo(nome_faca, dano_faca)
+        
+        # AGREGAÇÃO: A lista de PhantomThieves é injetada de fora.
+        # Joker apenas usa esses objetos, mas não controla o ciclo de vida deles.
+        self.equipe = equipe
+
+    # 4. Iterando e mostrando a equipe
+    def mostrar_equipe(self):
+        print(f"Líder: {self.nome} | Arma: {self.arma.nome} (Dano: {self.arma.dano})")
+        print("-" * 40)
+        print("Membros dos Phantom Thieves:")
+        
+        if not self.equipe:
+            print("A equipe está vazia no momento.")
+            return
+
+        for membro in self.equipe:
+            print(f"-> {membro.nome} (Arma: {membro.arma})")
+        print("-" * 40)
+
+
+# --- Testando o código ---
+if __name__ == "__main__":
+    # Criando instâncias independentes dos membros (Eles existem por si só)
+    ryuji = PhantomThieves("Ryuji Sakamoto", "Bastão de Cano")
+    ann = PhantomThieves("Ann Takamaki", "Chicote")
+    morgana = PhantomThieves("Morgana", "Espada Curta")
+
+    # Agrupando em uma lista
+    membros_da_equipe = [ryuji, ann, morgana]
+
+    # Criando o Joker: 
+    # Ele criará sua própria "Faca de Combate" (Composição)
+    # E receberá a lista de membros já criados (Agregação)
+    joker = Joker(nome_faca="Faca de Sobrevivência", dano_faca=25, equipe=membros_da_equipe)
+
+    # Chamando o método para imprimir os dados
+    joker.mostrar_equipe()
