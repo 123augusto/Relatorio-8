@@ -1,0 +1,48 @@
+from abc import ABC, abstractmethod
+
+# 1. Classe base Heroi (herdando de ABC para se tornar uma classe abstrata)
+class Heroi(ABC):
+    def __init__(self, nome: str, funcao: str):
+        self.nome = nome
+        self.funcao = funcao
+
+    # 2. Método usar_ultimate forçando a implementação nas classes filhas
+    @abstractmethod
+    def usar_ultimate(self):
+        # Se uma classe filha não sobrescrever este método, o Python gerará um erro.
+        pass
+
+# 3. Classe filha Tanque herdando de Heroi
+class Tanque(Heroi):
+    def __init__(self, nome: str):
+        # Chama o __init__ da classe base já fixando a função como "Tanque"
+        super().__init__(nome, "Tanque")
+
+    # 4. Sobrescrevendo a ação específica do Tanque
+    def usar_ultimate(self):
+        print(f"[{self.funcao}] {self.nome} usa o Abalo Terrestre: Derruba e atordoa todos os inimigos à frente!")
+
+# 3. Classe filha Dano herdando de Heroi
+class Dano(Heroi):
+    def __init__(self, nome: str):
+        super().__init__(nome, "Dano")
+
+    # 4. Sobrescrevendo a ação específica do Dano
+    def usar_ultimate(self):
+        print(f"[{self.funcao}] {self.nome} usa o Desabrochar da Morte: Causa dano massivo em área girando com suas armas!")
+
+# --- Main ---
+if __name__ == "__main__":
+    # 5. Criando uma lista e adicionando instâncias de Tanque e Dano
+    reinhardt = Tanque("Reinhardt")
+    reaper = Dano("Reaper")
+    
+    lista_de_herois = [reinhardt, reaper]
+
+    print("--- Fogo Livre! Usando Ultimates ---")
+    
+    # 6. Percorrendo a lista e chamando o método usar_ultimate()
+    for heroi in lista_de_herois:
+        # Aqui a mágica do Polimorfismo acontece: o Python sabe qual versão 
+        # do método chamar dependendo do tipo do objeto na iteração atual.
+        heroi.usar_ultimate()
